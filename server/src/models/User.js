@@ -32,6 +32,17 @@ const userSchema = new mongoose.Schema({
     default: 'user',
     required: true,
   },
+  resetPasswordTokenHash: {
+    type: String,
+    select: false,
+  },
+  resetPasswordExpires: {
+    type: Date,
+    select: false,
+  },
+  passwordChangedAt: {
+    type: Date,
+  },
   city: {
     type: String,
     enum: CITIES,

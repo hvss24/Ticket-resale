@@ -69,6 +69,9 @@ export default function Login() {
             Password
             <input name="password" type="password" autoComplete="current-password" value={form.password} onChange={updateField} required className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-normal outline-none transition focus:border-emerald-700 focus:ring-4 focus:ring-emerald-100" />
           </label>
+          <div className="!mt-2 text-right">
+            <Link to="/forgot-password" className="text-sm font-semibold text-emerald-800 hover:underline">Forgot password?</Link>
+          </div>
           {message && <p role="alert" className="rounded-xl bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800">{message}</p>}
           <button type="submit" disabled={submitting} className="w-full rounded-xl bg-emerald-700 px-5 py-3.5 font-bold text-white transition hover:bg-emerald-800 disabled:cursor-wait disabled:opacity-60">
             {submitting ? 'Logging in…' : 'Log in'}

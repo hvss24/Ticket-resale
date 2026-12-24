@@ -34,6 +34,9 @@ Fill `server/.env` with the values below. Keep the file private; `.env` files ar
 | `CLOUDINARY_API_SECRET` | Cloudinary API secret |
 | `RAZORPAY_KEY_ID` | Razorpay Test Mode key ID; must start with `rzp_test_` |
 | `RAZORPAY_KEY_SECRET` | Razorpay Test Mode key secret |
+| `SMTP_HOST`, `SMTP_PORT` | Mail server for password reset emails, for example `smtp.gmail.com` and `587` |
+| `SMTP_USER`, `SMTP_PASS` | Mail account and app password; if empty in development, the reset link is printed in the server terminal |
+| `MAIL_FROM` | Sender address; defaults to `SMTP_USER` |
 
 `client/.env` contains `VITE_API_URL`, normally `http://localhost:5000/api`.
 
@@ -72,7 +75,7 @@ Public registration always creates a regular user. To enable the admin dashboard
 
 ## Main API routes
 
-- Auth: `/api/auth/register`, `/api/auth/login`, `/api/auth/logout`, `/api/auth/me`
+- Auth: `/api/auth/register`, `/api/auth/login`, `/api/auth/logout`, `/api/auth/me`, `/api/auth/forgot-password`, `/api/auth/reset-password`
 - Listings: `/api/listings`, `/api/listings/:id`, `/api/listings/my`
 - Orders: `/api/orders`, `/api/orders/my`, `/api/orders/:id`, `/api/orders/verify`
 - Admin: `/api/admin/listings`, `/api/admin/listings/:id/approve`, `/api/admin/listings/:id/reject`, `/api/admin/users/:id/ban`, `/api/admin/stats`

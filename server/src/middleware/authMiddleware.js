@@ -48,6 +48,12 @@ export async function authMiddleware(req, res, next) {
       return next(error);
     }
 
+    // A password reset signs out every session that was issued before it.
+    if (user.passwordChangedAt && payload.iat < Math.floor(user.passwordChangedAt.getTime() / 1000)) {
+      clearSessionCookie(res);
+      return next(unauthorized('Your password was changed. Please log in again.'));
+    }
+
     req.user = user;
     return next();
   } catch (error) {
